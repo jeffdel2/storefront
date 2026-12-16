@@ -1,0 +1,32 @@
+{
+  "protocol_version": "1.0",
+  "organization": {
+    "name": "Drift Bean",
+    "domain": "shopping.oktademo.cloud"
+  },
+  "auth": {
+    "issuer": "https://shopping.oktademo.cloud/",
+    "scopes": {
+      "cart:write": "Update cart",
+      "demonstration:read": "Can read demonstration data",
+      "demonstration:write": "Can write demonstration data",
+      "orders:read": "Read Orders",
+      "orders:write": "Create Orders"
+    }
+  },
+  "apis": [
+    {
+      "type": "openapi",
+      "url": "https://shopping.oktademo.cloud/.well-known/poppy.json",
+      "description": "Demonstration"
+    },
+    {
+      "type": "openapi",
+      "url": "https://shopping.oktademo.cloud/.well-known/poppy.json",
+      "description": "Drift Bean Storefront-API"
+    }
+  ],
+  "web": {
+    "disabled": true
+  }
+}
