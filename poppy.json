@@ -2,7 +2,7 @@
   "protocol_version": "1.0",
   "organization": {
     "name": "Drift Bean",
-    "domain": "shopping.oktademo.cloud"
+    "domain": "driftbean-082fcb6455c2.herokuapp.com"
   },
   "auth": {
     "issuer": "https://shopping.oktademo.cloud/",
@@ -17,16 +17,10 @@
   "apis": [
     {
       "type": "openapi",
-      "url": "https://shopping.oktademo.cloud/.well-known/poppy.json",
-      "description": "Demonstration"
-    },
-    {
-      "type": "openapi",
-      "url": "https://shopping.oktademo.cloud/.well-known/poppy.json",
+      "url": "https://cart-api-c68cd4ab608d.herokuapp.com/openapi.json",
       "description": "Drift Bean Storefront-API"
     }
   ],
-  "web": {
-    "disabled": true
+  "web": { "browser_session_endpoint": "https://shopping.oktademo.cloud/poppy/czGckXtefmTv2dIYThSoqOQRKHeu6Q4B/browser-session", "unscoped": false
   }
 }
