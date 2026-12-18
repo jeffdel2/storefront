@@ -1,4 +1,4 @@
-// The Drift Bean Demo storefront as an Express website, using @auth0/auth0-express. The same store as apps/web (Next.js),
+// The Drift Bean storefront as an Express website, using @auth0/auth0-express. The same store as apps/web (Next.js),
 // against the same Carts API: products, cart, checkout and orders, for a person, a person's guest cart and an agent.
 import { fileURLToPath } from 'node:url';
 import express from 'express';
@@ -130,7 +130,7 @@ export function createApp({ auth0 = {}, cartsApiUrl, fetch } = {}) {
 
   app.get('/', async (req, res) => {
     const products = await api.products();
-    if (!products.ok) return page(req, res, undefined, views.message('Drift Bean Demo', products.message), 503);
+    if (!products.ok) return page(req, res, undefined, views.message('Drift Bean', products.message), 503);
     const category = typeof req.query.category === 'string' ? req.query.category : undefined;
     await page(req, res, undefined, views.home({ products: products.data, category, message: notice(req) }));
   });

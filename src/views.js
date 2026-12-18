@@ -35,13 +35,13 @@ const pageHeader = (title, lede) => html`<header class="page-header"><h1 class="
  * and to the agent. People see no banner.
  */
 // Link previews (Slack, X, LinkedIn, iMessage): the same image and text as the Next.js storefront, with absolute URLs.
-const SOCIAL_TITLE = 'Drift Bean Demo: specialty coffee';
-const SOCIAL_DESCRIPTION = 'A demo coffee store where personal AI agents shop for you. A Poppy (Personal Agent Protocol) reference app from Auth0.';
+const SOCIAL_TITLE = 'Drift Bean: specialty coffee';
+const SOCIAL_DESCRIPTION = 'A demo coffee store where personal AI agents shop for you. A Poppy (Personal Agent Protocol) reference application.';
 function socialMeta() {
   const base = (process.env.APP_BASE_URL || 'http://localhost:3000').replace(/\/$/, '');
   return html`<meta name="description" content="${SOCIAL_DESCRIPTION}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Drift Bean Demo">
+<meta property="og:site_name" content="Drift Bean">
 <meta property="og:title" content="${SOCIAL_TITLE}">
 <meta property="og:description" content="${SOCIAL_DESCRIPTION}">
 <meta property="og:url" content="${base}/">
@@ -60,7 +60,7 @@ export function layout({ title, body, caller, agent, cartCount = 0 }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title ? `${title} · Drift Bean Demo` : 'Drift Bean Demo: specialty coffee'}</title>
+<title>${title ? `${title} · Drift Bean` : 'Drift Bean: specialty coffee'}</title>
 ${socialMeta()}
 <link rel="stylesheet" href="/styles.css">
 <style>:root { --font-body: Inter, system-ui; --font-mono: "Roboto Mono", ui-monospace; }</style>
@@ -68,7 +68,7 @@ ${socialMeta()}
 <body>
 ${agent && html`<div class="driving-banner ${agent.signedIn ? 'signed-in' : 'guest'}" role="status"><span class="banner-tag">Agent</span> Shopping via <code>${agent.url}</code>: ${agent.signedIn ? 'signed in' : 'guest'}</div>`}
 <header class="site-header"><div class="wrap header-inner">
-<a href="/" class="brand"><span class="brand-mark" aria-hidden="true"></span>Drift Bean Demo</a>
+<a href="/" class="brand"><span class="brand-mark" aria-hidden="true"></span>Drift Bean</a>
 <nav class="nav" aria-label="Main"><a href="/">Shop</a> <a href="/orders">Orders</a></nav>
 <div class="auth">
 ${caller?.kind === 'session' && !agent && html`<span class="who">${caller.name}</span>`}${caller?.kind === 'guest' && html`<span class="who">Guest</span>`}
@@ -210,7 +210,7 @@ ${order && html`<ul class="orders">${orderCard(order, catalog)}</ul>`}<p class="
  */
 export const privacy = () => html`<article class="privacy">${pageHeader('Privacy', 'What we keep about you and why.')}
 <div class="privacy-intro">
-<p>We keep what we need to run your orders: your name, email address and order history. Drift Bean Demo is a demo store: nothing ships, every order goes to one sample address, and no money moves.</p>
+<p>We keep what we need to run your orders: your name, email address and order history. Drift Bean is a demo store: nothing ships, every order goes to one sample address, and no money moves.</p>
 <p>Your account and your orders are kept until they are deleted. Inactive accounts are not deleted automatically. Carts and agent records expire sooner, as described below.</p>
 </div>
 <section aria-labelledby="privacy-keep" class="panel"><h2 id="privacy-keep">What we keep</h2>
